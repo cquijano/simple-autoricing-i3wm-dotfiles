@@ -1,13 +1,13 @@
 #!/bin/bash
 # Check if WiFi is enabled
 if [ "$(nmcli radio wifi)" != "enabled" ]; then
-    echo "[]"
-    exit 0
+  echo '[]'
+  exit 0
 fi
-
+LANG=EN
 # Get current connected network details directly
-nmcli -t -f SSID,SIGNAL,SECURITY dev wifi list 2>/dev/null | \
-    awk -F: -v current="$(nmcli -t -f active,ssid dev wifi | grep '^yes' | cut -d':' -f2)" '
+nmcli -t -f SSID,SIGNAL,SECURITY dev wifi list 2>/dev/null |
+  awk -F: -v current="$(nmcli -t -f active,ssid dev wifi | grep '^yes' | cut -d':' -f2)" '
     BEGIN { 
         print "[" 
         found=0

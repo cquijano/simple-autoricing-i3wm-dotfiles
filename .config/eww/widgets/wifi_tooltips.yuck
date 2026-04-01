@@ -11,8 +11,9 @@
        :spacing 5
        :class "wifi-tooltip-container"
     (label :text {wifi_connected != "" ? "Connected to: ${wifi_connected.ssid}" : "Disconnected"})
-    (label :text "Signal Strength: ${wifi_connected.signal}%")
-    (label :text "Security: ${wifi_connected.security}"))
+    (label :text {wifi_connected != "" ? "Signal Strength: ${wifi_connected.signal}%" : ""})
+    (label :text {wifi_connected != "" ? "Security: ${wifi_connected.security}" : ""})
+  )
 )
 
 (defwindow wifi-tooltip-window

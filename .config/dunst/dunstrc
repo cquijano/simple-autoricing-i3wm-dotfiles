@@ -31,7 +31,7 @@
     
     # Borders & Radius
     frame_width = 2
-    frame_color = "#978d9f"
+    frame_color = "#919188"
     separator_color = "frame"
     corner_radius = 10
 
@@ -55,16 +55,16 @@
 
 [urgency_low]
     # Surface Dim untuk low urgency
-    background = "#16121a"
-    foreground = "#cdc3d5"
-    frame_color = "#4b4453"
+    background = "#131312"
+    foreground = "#c7c7bd"
+    frame_color = "#464740"
     timeout = 4
 
 [urgency_normal]
     # Surface Container High (Warna standar M3 untuk dialog/popup)
-    background = "#16121a"
-    foreground = "#e8dfec"
-    frame_color = "#6019ad"
+    background = "#131312"
+    foreground = "#e5e2df"
+    frame_color = "#15190c"
     timeout = 8
 
 [urgency_critical]

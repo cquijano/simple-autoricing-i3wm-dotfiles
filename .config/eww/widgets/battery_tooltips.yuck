@@ -10,8 +10,9 @@
        :space-evenly true 
        :spacing 5
        :class "battery-tooltip-container"
-    (label :text "Model: ${battery_info.battery_name}")
-    (label :text "Mode: ${battery_info.profile}"))
+    (label :text {battery_info != "" ? "Model: ${battery_info.battery_name}" : ""})
+    (label :text {battery_info != "" ? "Mode: ${battery_info.profile}" : ""})
+  )
 )
 
 (defwindow battery-tooltip-window

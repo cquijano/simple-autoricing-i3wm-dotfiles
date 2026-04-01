@@ -48,7 +48,7 @@
          :space-evenly true
          :spacing 30
       
-      (for entry in weather_forecast_data
+      (for entry in {weather_forecast_data ?: "[]"}
         (box :orientation "v"
              :space-evenly false
              :spacing 2

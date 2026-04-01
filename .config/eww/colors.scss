@@ -2,43 +2,43 @@
 // Material Design 3 Color System
 
 // Wallpaper & Source
-$wallpaper: "/home/diaz/Pictures/Wallpapers/purpled-night.jpg";
-$source-color: #6019ad;
+$wallpaper: "/home/carlos-quijano/Pictures/Wallpapers/pexels-eberhardgross-640781.jpg";
+$source-color: #15190c;
 
 // Special (Compatibility)
-$background: #16121a;
-$foreground: #e8dfec;
-$cursor: #d8b9ff;
+$background: #131312;
+$foreground: #e5e2df;
+$cursor: #c5c9b4;
 
 // === MATERIAL 3 PRIMARY ===
-$primary: #d8b9ff;
-$on-primary: #450086;
-$primary-container: #6019ad;
-$on-primary-container: #cba3ff;
-$primary-fixed: #eedcff;
-$primary-fixed-dim: #d8b9ff;
-$on-primary-fixed: #290054;
-$on-primary-fixed-variant: #6019ad;
+$primary: #c5c9b4;
+$on-primary: #2e3223;
+$primary-container: #15190c;
+$on-primary-container: #7f8370;
+$primary-fixed: #e1e5cf;
+$primary-fixed-dim: #c5c9b4;
+$on-primary-fixed: #191d10;
+$on-primary-fixed-variant: #444939;
 
 // === MATERIAL 3 SECONDARY ===
-$secondary: #d8bafc;
-$on-secondary: #3c245b;
-$secondary-container: #563d76;
-$on-secondary-container: #c9aced;
-$secondary-fixed: #eedcff;
-$secondary-fixed-dim: #d8bafc;
-$on-secondary-fixed: #260d45;
-$on-secondary-fixed-variant: #533b73;
+$secondary: #c7c7bd;
+$on-secondary: #30312a;
+$secondary-container: #484a42;
+$on-secondary-container: #b9b9af;
+$secondary-fixed: #e3e3d8;
+$secondary-fixed-dim: #c7c7bd;
+$on-secondary-fixed: #1b1c16;
+$on-secondary-fixed-variant: #464740;
 
 // === MATERIAL 3 TERTIARY ===
-$tertiary: #ffb4a4;
-$on-tertiary: #630e00;
-$tertiary-container: #8b1901;
-$on-tertiary-container: #ff9a83;
-$tertiary-fixed: #ffdad3;
-$tertiary-fixed-dim: #ffb4a4;
-$on-tertiary-fixed: #3d0600;
-$on-tertiary-fixed-variant: #8b1901;
+$tertiary: #bdc8d1;
+$on-tertiary: #283239;
+$tertiary-container: #0f1920;
+$on-tertiary-container: #78828b;
+$tertiary-fixed: #d9e4ee;
+$tertiary-fixed-dim: #bdc8d1;
+$on-tertiary-fixed: #131d24;
+$on-tertiary-fixed-variant: #3e4850;
 
 // === MATERIAL 3 ERROR ===
 $error: #ffb4ab;
@@ -47,26 +47,26 @@ $error-container: #93000a;
 $on-error-container: #ffdad6;
 
 // === MATERIAL 3 SURFACE ===
-$surface: #16121a;
-$on-surface: #e8dfec;
-$surface-variant: #4b4453;
-$on-surface-variant: #cdc3d5;
-$surface-dim: #16121a;
-$surface-bright: #3c3741;
-$surface-container-lowest: #100d15;
-$surface-container-low: #1e1a22;
-$surface-container: #221e27;
-$surface-container-high: #2d2831;
-$surface-container-highest: #38333c;
+$surface: #131312;
+$on-surface: #e5e2df;
+$surface-variant: #464740;
+$on-surface-variant: #c7c7bd;
+$surface-dim: #131312;
+$surface-bright: #3a3937;
+$surface-container-lowest: #0e0e0d;
+$surface-container-low: #1c1c1a;
+$surface-container: #20201e;
+$surface-container-high: #2a2a28;
+$surface-container-highest: #353533;
 
 // === MATERIAL 3 OUTLINE ===
-$outline: #978d9f;
-$outline-variant: #4b4453;
+$outline: #919188;
+$outline-variant: #464740;
 
 // === MATERIAL 3 INVERSE ===
-$inverse-surface: #e8dfec;
-$inverse-on-surface: #332f38;
-$inverse-primary: #793ac7;
+$inverse-surface: #e5e2df;
+$inverse-on-surface: #31302f;
+$inverse-primary: #5c604f;
 
 // === MATERIAL 3 SHADOW & SCRIM ===
 $shadow: #000000;
@@ -74,24 +74,24 @@ $scrim: #000000;
 
 // === TERMINAL COLORS ===
 // Normal Colors
-$color0: #16121a;   // Black
+$color0: #131312;   // Black
 $color1: #690005;   // Red
-$color2: #4b4453;   // Green
-$color3: #6019ad;   // Yellow
-$color4: #450086;   // Blue
-$color5: #38333c;   // Magenta
-$color6: #563d76;   // Cyan
-$color7: #793ac7;   // White
+$color2: #464740;   // Green
+$color3: #444939;   // Yellow
+$color4: #2e3223;   // Blue
+$color5: #353533;   // Magenta
+$color6: #484a42;   // Cyan
+$color7: #5c604f;   // White
 
 // Bright Colors
-$color8: #e8dfec;   // Bright Black
+$color8: #e5e2df;   // Bright Black
 $color9: #ffb4ab;   // Bright Red
-$color10: #ffdad3; // Bright Green
-$color11: #eedcff; // Bright Yellow
-$color12: #d8b9ff; // Bright Blue
-$color13: #ffb4a4; // Bright Magenta
-$color14: #ffb4a4; // Bright Cyan
-$color15: #e8dfec; // Bright White
+$color10: #d9e4ee; // Bright Green
+$color11: #e1e5cf; // Bright Yellow
+$color12: #c5c9b4; // Bright Blue
+$color13: #bdc8d1; // Bright Magenta
+$color14: #bdc8d1; // Bright Cyan
+$color15: #e5e2df; // Bright White
 
 // === SCSS MAP (Optional - untuk loop & mixins) ===
 $m3-colors: (

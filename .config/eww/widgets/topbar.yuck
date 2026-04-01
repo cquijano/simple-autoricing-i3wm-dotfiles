@@ -17,7 +17,7 @@
 
 ;; Variable untuk waktu
 (defpoll time :interval "1s"
-  "date '+%H:%M'")
+  "date '+%A %d de %B[%m] de %Y %T'")
 
 (defwidget mode-indicator []
   (box :class "mode-indicator"
@@ -184,5 +184,5 @@
   :exclusive false
   :focusable false
   :windowtype "dock"
-  :wm-ignore true
+  :wm-ignore false
   (bar-widget))
