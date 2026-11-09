@@ -87,6 +87,19 @@ chmod +x install.sh
 
 **Then:** Logout → Select i3 → Login
 
+### Ubuntu + Regolith
+
+Do not run `install.sh` (Arch only). It would overwrite Regolith's i3 config.
+
+```bash
+git clone -b cquijano https://github.com/cquijano/simple-autoricing-i3wm-dotfiles.git ~/src/simple-autoricing-i3wm-dotfiles
+cd ~/src/simple-autoricing-i3wm-dotfiles
+chmod +x install-ubuntu.sh
+./install-ubuntu.sh
+```
+
+The script installs apt packages, builds eww 0.6 (X11), installs m3wal with pipx, clones `cquijano/dotfiles`, and symlinks eww/dunst/picom/rofi/m3-colors plus `~/.config/regolith3` (including `99_eww` and `launch_eww.sh`). Then logout and log in to the Regolith X11 session.
+
 ---
 
 ## Usage
