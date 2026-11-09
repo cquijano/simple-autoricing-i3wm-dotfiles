@@ -29,18 +29,19 @@
 (deflisten cava :initial "" `~/.config/eww/scripts/cava.sh`)
 
 ;; Weather polls
-(defpoll WEATHER_ICON :interval "1800s" "~/.config/eww/scripts/weather-wrapper.sh icon")  
-(defpoll WEATHER_DESC :interval "1800s" "~/.config/eww/scripts/weather-wrapper.sh desc")
+(defpoll WEATHER_ICON :interval "30m" "~/.config/eww/scripts/weather-wrapper.sh icon")
+(defpoll WEATHER_DESC :interval "30m" "~/.config/eww/scripts/weather-wrapper.sh desc")
 (defpoll WEATHER_CITY :interval "86400s" "~/.config/eww/scripts/weather-wrapper.sh city")
-(defpoll WEATHER_TEMP :interval "86400s" "~/.config/eww/scripts/weather_wrapper_forecast.sh day0 max")
+(defpoll WEATHER_TEMP :interval "30m" "~/.config/eww/scripts/weather-wrapper.sh temp")
 (defpoll WEATHER_LAT :interval "86400s" "~/.config/eww/scripts/weather-wrapper.sh lat")
 (defpoll WEATHER_LONG :interval "86400s" "~/.config/eww/scripts/weather-wrapper.sh long")
-(defpoll weather_forecast_data :interval "1h"
+(defpoll weather_forecast_data :interval "3h"
   "~/.config/eww/scripts/weather_wrapper_forecast.sh json")
 
 ;; ===== CLOCK POLLING =====
 (defpoll times 
   :interval "1s" 
+  :initial '{"h":"00","m":"00","d":"Loading..."}'
   "date '+{\"h\":\"%H\",\"m\":\"%M\",\"d\":\"%a, %d %b\"}'")
 
 (defpoll my_notes 

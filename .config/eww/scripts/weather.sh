@@ -536,6 +536,9 @@ for arg in "$@"; do
   current)
     MODE="current"
     ;;
+  temp)
+    MODE="temp"
+    ;;
   forecast)
     MODE="forecast"
     ;;
@@ -550,7 +553,8 @@ getData $DEBUG_MODE
 
 if [ $ERROR -eq 0 ]; then
   # Parse current weather dari Open-Meteo
-  TEMP=$(echo $RESPONSE | jq -r '.current.temperature_2m')
+  RAW_TEMP=$(echo $RESPONSE | jq -r '.current.temperature_2m')
+  TEMP="$RAW_TEMP"
   WID=$(echo $RESPONSE | jq -r '.current.weather_code')
   WINDFORCE_ACTUAL=$(echo $RESPONSE | jq -r '.current.wind_speed_10m')
   HUMIDITY=$(echo $RESPONSE | jq -r '.current.relative_humidity_2m')
@@ -570,11 +574,20 @@ if [ $ERROR -eq 0 ]; then
   fi
 
   WIND=""
-  setIcons $WID
+  if [ "$MODE" != "temp" ]; then
+    setIcons $WID
+  fi
 
   # Output berdasarkan mode
   if [ "$MODE" = "current" ]; then
     outputCompact
+  elif [ "$MODE" = "temp" ]; then
+    if [ "$UNITS" == "imperial" ]; then
+      TEMP_UNIT="°F"
+    else
+      TEMP_UNIT="°C"
+    fi
+    echo "${RAW_TEMP%%.*}${TEMP_UNIT}"
   elif [ "$MODE" = "forecast" ]; then
     # Hanya tampilkan forecast
     getForecastData $DEBUG_MODE

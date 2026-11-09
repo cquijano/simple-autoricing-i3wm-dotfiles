@@ -6,29 +6,32 @@ WEATHER_SCRIPT="$HOME/.config/eww/scripts/weather.sh"
 CACHE_DIR="$HOME/.cache/eww-weather-forecast"
 mkdir -p "$CACHE_DIR"
 
+# Forecast cache TTL (seconds). Keep in sync with weather_forecast_data defpoll.
+CACHE_TTL=10800
+
 # Fungsi untuk mendapatkan data forecast
 get_forecast_data() {
     CACHE_FILE="$CACHE_DIR/forecast_data"
-    CACHE_DATE="$CACHE_DIR/last_update"
-    TODAY=$(date +%Y-%m-%d)
-    
-    # Cek apakah cache masih hari ini
-    if [ -f "$CACHE_DATE" ] && [ -f "$CACHE_FILE" ]; then
-        CACHED_DATE=$(cat "$CACHE_DATE")
-        if [ "$CACHED_DATE" = "$TODAY" ]; then
-            # Gunakan cache jika masih hari yang sama
-            cat "$CACHE_FILE"
-            return
+    CACHE_TS="$CACHE_DIR/last_update"
+    NOW=$(date +%s)
+
+    if [ -f "$CACHE_TS" ] && [ -f "$CACHE_FILE" ]; then
+        CACHED_TS=$(cat "$CACHE_TS")
+        # Ignore legacy date-string cache (YYYY-MM-DD) and refetch
+        if [[ "$CACHED_TS" =~ ^[0-9]+$ ]]; then
+            AGE=$((NOW - CACHED_TS))
+            if [ "$AGE" -lt "$CACHE_TTL" ]; then
+                cat "$CACHE_FILE"
+                return
+            fi
         fi
     fi
-    
-    # Ambil data baru dan simpan ke cache
+
     DATA=$($WEATHER_SCRIPT forecast 2>/dev/null)
     if [ -n "$DATA" ]; then
         echo "$DATA" | tee "$CACHE_FILE"
-        echo "$TODAY" > "$CACHE_DATE"
+        echo "$NOW" > "$CACHE_TS"
     elif [ -f "$CACHE_FILE" ]; then
-        # Jika gagal ambil baru, pakai cache lama
         cat "$CACHE_FILE"
     fi
 }

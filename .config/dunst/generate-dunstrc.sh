@@ -5,17 +5,17 @@ source ~/.cache/m3-colors/colors.sh
 # Pastikan direktori config ada
 mkdir -p ~/.config/dunst
 
-cat > ~/.config/dunst/dunstrc << EOF
+cat >~/.config/dunst/dunstrc <<EOF
 [global]
     # --- DISPLAY & GEOMETRY ---
     monitor = 0
     follow = mouse
     # Format: (min_width, max_width), (min_height, max_height)
     width = (290, 310)
-    height = (30, 60)
+    height = 120
     
     origin = top-right
-    offset = (15, 52)
+    offset = 15x52
     
     # Scale & Progress Bar
     notification_limit = 5
@@ -66,23 +66,22 @@ cat > ~/.config/dunst/dunstrc << EOF
     background = "$surface"
     foreground = "$on_surface_variant"
     frame_color = "$outline_variant"
-    timeout = 4
+    timeout = 3
 
 [urgency_normal]
     # Surface Container High (Warna standar M3 untuk dialog/popup)
     background = "$surface"
     foreground = "$on_surface"
     frame_color = "$primary_container"
-    timeout = 8
+    timeout = 3
 
 [urgency_critical]
     # Error Container (Merah M3) untuk critical
     background = "$error_container"
     foreground = "$on_error_container"
     frame_color = "$error"
-    timeout = 0
+    timeout = 3
 EOF
 
 # Restart dunst untuk menerapkan perubahan
 killall dunst
-

@@ -7,7 +7,7 @@
   "~/.config/eww/scripts/i3-mode.sh")
 
 ;; Definisi variable untuk window title
-(deflisten active_window
+(deflisten active_window :initial ""
   "~/.config/eww/scripts/xwindow-clickable.sh")
 
 ;; Definisi variable untuk WiFi

@@ -9,9 +9,8 @@ CACHE_TEMP="$CACHE_DIR/temp"
 mkdir -p "$CACHE_DIR"
 case "$1" in
     temp)
-        FULL_OUTPUT=$($WEATHER_SCRIPT current 2>/dev/null)
-        TEMP=$(echo "$FULL_OUTPUT" | sed 's/%{[^}]*}//g' | grep -oP '\d+°[CF]' | head -1)
-        
+        TEMP=$($WEATHER_SCRIPT temp 2>/dev/null | tr -d '[:space:]')
+
         if [ -n "$TEMP" ]; then
             echo "$TEMP" | tee "$CACHE_TEMP"
         elif [ -f "$CACHE_TEMP" ]; then

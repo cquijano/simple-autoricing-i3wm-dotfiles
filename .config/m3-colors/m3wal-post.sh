@@ -7,7 +7,11 @@ pkill -x xsettingsd
 sleep 0.8
 
 # Generate rofi image
-magick ~/.config/m3-colors/current_wallpaper -resize 800x -quality 100 ~/.config/m3-colors/current-rofi.jpg &
+if command -v magick &>/dev/null; then
+    magick ~/.config/m3-colors/current_wallpaper -resize 800x -quality 100 ~/.config/m3-colors/current-rofi.jpg &
+else
+    convert ~/.config/m3-colors/current_wallpaper -resize 800x -quality 100 ~/.config/m3-colors/current-rofi.jpg &
+fi
 
 # Generate dunstrc
 bash ~/.config/dunst/generate-dunstrc.sh &
@@ -21,7 +25,7 @@ pgrep -x xsettingsd > /dev/null || xsettingsd &
 dunst &
 
 # Tambahkan ini di wallpaper generator script setelah generate custom.lua
-nvim --headless -c "lua require('base46').compile()" -c "qa"
+nvim --headless -c "lua if pcall(require, 'base46') then require('base46').compile() end" -c "qa"
 
 # Reload i3 config
 i3-msg reload &

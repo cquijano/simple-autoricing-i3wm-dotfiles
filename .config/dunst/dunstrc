@@ -4,10 +4,10 @@
     follow = mouse
     # Format: (min_width, max_width), (min_height, max_height)
     width = (290, 310)
-    height = (30, 60)
+    height = 120
     
     origin = top-right
-    offset = (15, 52)
+    offset = 15x52
     
     # Scale & Progress Bar
     notification_limit = 5
@@ -31,7 +31,7 @@
     
     # Borders & Radius
     frame_width = 2
-    frame_color = "#919188"
+    frame_color = "#8f9195"
     separator_color = "frame"
     corner_radius = 10
 
@@ -55,21 +55,21 @@
 
 [urgency_low]
     # Surface Dim untuk low urgency
-    background = "#131312"
-    foreground = "#c7c7bd"
-    frame_color = "#464740"
-    timeout = 4
+    background = "#131314"
+    foreground = "#c5c6cb"
+    frame_color = "#45474a"
+    timeout = 3
 
 [urgency_normal]
     # Surface Container High (Warna standar M3 untuk dialog/popup)
-    background = "#131312"
-    foreground = "#e5e2df"
-    frame_color = "#15190c"
-    timeout = 8
+    background = "#131314"
+    foreground = "#e5e2e2"
+    frame_color = "#25292e"
+    timeout = 3
 
 [urgency_critical]
     # Error Container (Merah M3) untuk critical
     background = "#93000a"
     foreground = "#ffdad6"
     frame_color = "#ffb4ab"
-    timeout = 0
+    timeout = 3
